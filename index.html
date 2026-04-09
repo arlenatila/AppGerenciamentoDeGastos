@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NEO Drive | Painel do Motorista 4.0</title>
+    <!-- Google Fonts + Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0c14, #03050b);
+            color: #eef2ff;
+            padding: 24px 16px;
+            min-height: 100vh;
+        }
+
+        /* vidro futurista e glow */
+        .glass-card {
+            background: rgba(15, 25, 45, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(0, 255, 255, 0.1) inset;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 180, 255, 0.15);
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* header neon */
+        .neon-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .neon-header h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5f0ff, #3b82f6, #c084fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 8px rgba(59,130,246,0.3);
+        }
+        .badge-future {
+            background: rgba(0, 255, 255, 0.15);
+            border-radius: 40px;
+            padding: 6px 16px;
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid cyan;
+            margin-top: 8px;
+        }
+
+        /* cards internos */
+        .card {
+            background: rgba(8, 12, 24, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            margin-bottom: 1.6rem;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #0ff;
+            padding-left: 14px;
+        }
+        .card-title i {
+            color: #0ff;
+            font-size: 1.3rem;
+            text-shadow: 0 0 5px cyan;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9ab3e6;
+            margin-bottom: 6px;
+        }
+        input {
+            background: rgba(0, 10, 25, 0.7);
+            border: 1px solid #2d3e6e;
+            border-radius: 1.2rem;
+            padding: 12px 18px;
+            font-size: 1rem;
+            color: #f0f9ff;
+            font-family: 'Inter', monospace;
+            transition: all 0.2s;
+            outline: none;
+        }
+        input:focus {
+            border-color: #0ff;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+            background: rgba(10, 20, 40, 0.9);
+        }
+        input::placeholder {
+            color: #4b628a;
+            font-weight: 300;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* botões futuristas */
+        .btn-primary {
+            background: linear-gradient(95deg, #0c4e8c, #1e2a6e);
+            border: none;
+            border-radius: 3rem;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 160, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(95deg, #1e6bb3, #2a3e9e);
+            box-shadow: 0 8px 22px rgba(0, 200, 255, 0.4);
+            transform: scale(1.01);
+        }
+        .btn-secondary {
+            background: rgba(30, 40, 70, 0.8);
+            border: 1px solid #0ff;
+            border-radius: 3rem;
+            padding: 10px 14px;
+            font-weight: 600;
+            color: #cff;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            background: #0ff22a20;
+            border-color: #0ff;
+            color: white;
+        }
+
+        .toggle-group {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .result-panel {
+            background: #030618d9;
+            border-radius: 2rem;
+            padding: 1.6rem;
+            margin-top: 1rem;
+            border: 1px solid #2dd4bf66;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #1e2a4e;
+            font-size: 1rem;
+        }
+        .highlight-gain {
+            color: #2dd4bf;
+            font-weight: 800;
+            text-shadow: 0 0 2px #0ff;
+        }
+        .highlight-loss {
+            color: #f97316;
+            font-weight: 700;
+        }
+        .highlight-profit {
+            color: #4ade80;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .surprise-card {
+            background: linear-gradient(135deg, #0b1120, #030617);
+            border-radius: 1.8rem;
+            margin-top: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 6px solid #f0f;
+            box-shadow: 0 0 12px #ff00c066;
+        }
+
+        hr {
+            border-color: #1e2f50;
+            margin: 10px 0;
+        }
+        .flex-btns {
+            display: flex;
+            gap: 12px;
+            margin: 8px 0 10px;
+            flex-wrap: wrap;
+        }
+        .small-icon {
+            font-size: 0.9rem;
+        }
+        @media (max-width: 650px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .card-title {
+                font-size: 1.2rem;
+            }
+        }
+        .invisible-group {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 2rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="neon-header">
+        <h1><i class="fas fa-charging-station"></i> NEO DRIVE</h1>
+        <div class="badge-future"><i class="fas fa-microchip"></i> inteligência operacional • futuro agora</div>
+    </div>
+
+    <!-- CARD 1: Início e painel -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-tachometer-alt"></i> Jornada & Painel</div>
+        <div class="grid-2col">
+            <div class="form-group"><label><i class="far fa-clock"></i> Horário início</label><input type="time" id="horaInicio"></div>
+            <div class="form-group"><label><i class="fas fa-road"></i> KM Inicial</label><input type="number" id="kmInicial" placeholder="ex: 50000"></div>
+        </div>
+        <button class="btn-secondary" onclick="alert('📸 IA de leitura de painel em desenvolvimento — por enquanto insira os dados manualmente.')" style="width:100%; margin-bottom: 16px;"><i class="fas fa-camera-retro"></i> Ler Foto com IA (em breve)</button>
+        <div class="grid-2col">
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> KM Atual/Final</label><input type="number" id="kmFinal" placeholder="ex: 50200"></div>
+            <div class="form-group"><label><i class="fas fa-hourglass-half"></i> Tempo ligado (horas)</label><input type="number" id="tempoHoras" placeholder="ex: 8.5" step="0.1"></div>
+        </div>
+    </div>
+
+    <!-- CARD 2: Faturamento por App -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-coins"></i> Faturamento MultiApp</div>
+        <div class="grid-2col">
+            <div class="form-group"><label><i class="fab fa-uber"></i> Uber (R$)</label><input type="number" id="ganhoUber" placeholder="0.00"></div>
+            <div class="form-group"><label><i class="fas fa-taxi"></i> 99 (R$)</label><input type="number" id="ganho99" placeholder="0.00"></div>
+            <div class="form-group"><label><i class="fas fa-car-side"></i> inDriver (R$)</label><input type="number" id="ganhoIndriver" placeholder="0.00"></div>
+            <div class="form-group"><label><i class="fas fa-handshake"></i> Particular (R$)</label><input type="number" id="ganhoParticular" placeholder="0.00"></div>
+        </div>
+    </div>
+
+    <!-- CARD 3: Combustível + Despesas (com toggle de gastos pessoais) -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-gas-pump"></i> Eficiência & Custos</div>
+        <div class="grid-2col">
+            <div class="form-group"><label><i class="fas fa-fill-drip"></i> Litros abastecidos</label><input type="number" id="litrosCombustivel" step="0.1" placeholder="0.0 L"></div>
+            <div class="form-group"><label><i class="fas fa-receipt"></i> Valor no posto (R$)</label><input type="number" id="valorCombustivel" placeholder="0.00"></div>
+        </div>
+        <div class="form-group"><label><i class="fas fa-car-crash"></i> Aluguel do carro (diária R$)</label><input type="number" id="gastoAluguel" placeholder="0.00"></div>
+        
+        <!-- toggle e grupo de gastos pessoais -->
+        <div class="toggle-group">
+            <button id="togglePersonalBtn" class="btn-secondary" type="button"><i class="fas fa-eye-slash"></i> Ocultar gastos pessoais</button>
+        </div>
+        <div id="personalExpensesBlock">
+            <div class="grid-2col">
+                <div class="form-group"><label><i class="fas fa-utensils"></i> Alimentação (R$)</label><input type="number" id="gastoAlimentacao" placeholder="0.00"></div>
+                <div class="form-group"><label><i class="fas fa-shopping-cart"></i> Supermercado (R$)</label><input type="number" id="gastoMercado" placeholder="0.00"></div>
+                <div class="form-group"><label><i class="fas fa-heart"></i> Envio para o amor (R$)</label><input type="number" id="gastoAmor" placeholder="0.00"></div>
+            </div>
+        </div>
+        <small style="opacity:0.7;"><i class="fas fa-bolt"></i> Gastos pessoais podem ser ocultados para visão mais limpa</small>
+    </div>
+
+    <!-- Botão calcular principal e Surprise extra -->
+    <div class="flex-btns">
+        <button class="btn-primary" onclick="calcularResultados()"><i class="fas fa-chart-line"></i> Calcular resultados</button>
+        <button class="btn-secondary" id="surpriseBtn"><i class="fas fa-gem"></i> Surpreenda-me ✨</button>
+    </div>
+
+    <!-- Área de resultados principal -->
+    <div id="secaoResultados" class="result-panel" style="display: none;">
+        <div class="card-title" style="border-left-color:#2dd4bf; margin-bottom: 6px;"><i class="fas fa-chart-simple"></i> Resumo Neural</div>
+        <div class="result-row"><span>💰 Faturamento Bruto</span><span id="resFaturamentoBruto">R$ 0.00</span></div>
+        <div class="result-row"><span>⚠️ Total de Gastos</span><span id="resGastosTotais" class="highlight-loss">R$ 0.00</span></div>
+        <div class="result-row"><span>⛽ Litros abastecidos</span><span id="resLitros">0 L</span></div>
+        <div class="result-row"><span>📏 Distância percorrida</span><span id="resDistancia">0 km</span></div>
+        <hr>
+        <div class="result-row"><span>📉 Custo por KM</span><span id="resCustoKm">R$ 0.00</span></div>
+        <div class="result-row"><span>⏱️ Custo por Hora</span><span id="resCustoHora">R$ 0.00</span></div>
+        <div class="result-row"><span>⚡ Faturamento por Hora</span><span id="resFaturamentoHora">R$ 0.00</span></div>
+        <hr>
+        <div class="result-row"><span>🚀 Lucro Líquido Real</span><span id="resLucro" class="highlight-profit">R$ 0.00</span></div>
+        <div class="result-row"><span>🔮 Projeção 12h (média)</span><span id="resProjecao" class="highlight-gain">R$ 0.00</span></div>
+    </div>
+
+    <!-- SURPRISE CARD: insights dinâmicos e surpresas -->
+    <div id="surpriseInsightCard" class="surprise-card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <i class="fas fa-robot" style="color: #f0f; font-size: 1.5rem;"></i>
+            <span style="font-weight: 700; letter-spacing: 1px;">⚡ INSIGHT NEO</span>
+        </div>
+        <div id="surpriseMessage">
+            <i class="fas fa-microphone-alt"></i> Clique em "Surpreenda-me" ou calcule para revelar métricas ocultas e dicas futuristas.
+        </div>
+        <div id="extraMetric" style="margin-top: 12px; font-size: 0.85rem; border-top: 1px dashed #2e4a7a; padding-top: 8px;"></div>
+    </div>
+    <footer>🛸 dashboard inteligente • modo limpo + insights adaptativos</footer>
+</div>
+
+<script>
+    // Helper
+    function getVal(id) {
+        return parseFloat(document.getElementById(id).value) || 0;
+    }
+
+    // toggle para gastos pessoais (clean mode)
+    let personalVisible = true;
+    const toggleBtn = document.getElementById('togglePersonalBtn');
+    const personalBlock = document.getElementById('personalExpensesBlock');
+    
+    if(toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            personalVisible = !personalVisible;
+            if(personalVisible) {
+                personalBlock.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar gastos pessoais';
+            } else {
+                personalBlock.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-eye"></i> Mostrar gastos pessoais';
+            }
+        });
+    }
+    
+    // função que atualiza painel principal e também gera surprise inteligente
+    function calcularResultados(showSurpriseAuto = true) {
+        // faturamento
+        const uber = getVal('ganhoUber');
+        const noventa9 = getVal('ganho99');
+        const indriver = getVal('ganhoIndriver');
+        const particular = getVal('ganhoParticular');
+        const faturamento = uber + noventa9 + indriver + particular;
+        
+        // gastos operacionais (combustível + aluguel)
+        const valorCombustivel = getVal('valorCombustivel');
+        const aluguel = getVal('gastoAluguel');
+        const gastosOperacionais = valorCombustivel + aluguel;
+        
+        // gastos pessoais (alimentação, mercado, amor) sempre lidos mas podem estar ocultos
+        const alimentacao = getVal('gastoAlimentacao');
+        const mercado = getVal('gastoMercado');
+        const amor = getVal('gastoAmor');
+        const gastosPessoais = alimentacao + mercado + amor;
+        const gastosTotais = gastosOperacionais + gastosPessoais;
+        
+        // km e tempo
+        const kmInicial = getVal('kmInicial');
+        const kmFinal = getVal('kmFinal');
+        const distancia = (kmFinal > kmInicial) ? (kmFinal - kmInicial) : 0;
+        const tempoHoras = getVal('tempoHoras');
+        const litros = getVal('litrosCombustivel');
+        
+        const lucroLiquido = faturamento - gastosTotais;
+        const custoKm = distancia > 0 ? (gastosOperacionais / distancia) : 0;
+        const custoHora = tempoHoras > 0 ? (gastosOperacionais / tempoHoras) : 0;
+        const faturamentoHora = tempoHoras > 0 ? (faturamento / tempoHoras) : 0;
+        const projecao12h = faturamentoHora * 12;
+        
+        // atualizar DOM resultados
+        document.getElementById('resFaturamentoBruto').innerText = `R$ ${faturamento.toFixed(2)}`;
+        document.getElementById('resGastosTotais').innerText = `R$ ${gastosTotais.toFixed(2)}`;
+        document.getElementById('resLitros').innerText = `${litros.toFixed(1)} L`;
+        document.getElementById('resDistancia').innerText = `${distancia.toFixed(1)} km`;
+        document.getElementById('resCustoKm').innerText = `R$ ${custoKm.toFixed(2)}`;
+        document.getElementById('resCustoHora').innerText = `R$ ${custoHora.toFixed(2)}`;
+        document.getElementById('resFaturamentoHora').innerText = `R$ ${faturamentoHora.toFixed(2)}`;
+        document.getElementById('resLucro').innerText = `R$ ${lucroLiquido.toFixed(2)}`;
+        document.getElementById('resProjecao').innerText = `R$ ${projecao12h.toFixed(2)}`;
+        document.getElementById('secaoResultados').style.display = 'block';
+        
+        // ---- SURPRISE DINÂMICA (sempre atualiza insights com base nos dados reais) ----
+        if(showSurpriseAuto) {
+            gerarSurpriseInteligente(faturamento, gastosTotais, distancia, litros, tempoHoras, lucroLiquido, faturamentoHora, custoKm);
+        }
+    }
+    
+    // SURPRISE inteligente: combina estatísticas reais + dicas aleatórias + curiosidades futuristas
+    function gerarSurpriseInteligente(faturamento, gastosTotais, distancia, litros, tempoHoras, lucro, faturamentoHora, custoKm) {
+        // métricas extras
+        let consumoKmPorLitro = (litros > 0 && distancia > 0) ? (distancia / litros).toFixed(1) : null;
+        let eficiencia = consumoKmPorLitro ? `${consumoKmPorLitro} km/l` : 'não disponível';
+        let margemLucro = faturamento > 0 ? ((lucro / faturamento) * 100).toFixed(1) : 0;
+        let lucroHoraReal = tempoHoras > 0 ? (lucro / tempoHoras).toFixed(2) : 0;
+        
+        // Array de mensagens surpresa criativas / futuristas
+        const surpriseMessages = [
+            "🚀 Seu cérebro operacional: você economizaria 18% com revisão preventiva?",
+            "⚡ Dica futurista: manter RPM ideal aumenta vida útil do motor.",
+            "📈 Meta extra: motoristas que monitoram custo/hora aumentam lucro em 23%.",
+            "🔮 IA prevê: amanhã o fluxo de corridas pode crescer 15% na região central.",
+            "💡 Surpresa: 70% dos parceiros não calculam custo por km, você está à frente!",
+            "🌱 Seu impacto: ao otimizar rota, você reduz pegada de carbono e aumenta ganhos.",
+            "🎯 Ganho invisível: pequenas pausas ativas elevam performance em 12%.",
+            "🤖 Alerta NEO: mantenho 3 apps abertos = +R$ 47 por dia em média."
+        ];
+        
+        let randomIndex = Math.floor(Math.random() * surpriseMessages.length);
+        let msgPrincipal = surpriseMessages[randomIndex];
+        
+        // personalização baseada em performance real
+        let performanceBonus = "";
+        if (faturamentoHora > 35) {
+            performanceBonus = "🏆 Você está na elite da produtividade! +28% acima da média regional.";
+        } else if (faturamentoHora > 22) {
+            performanceBonus = "📊 Bom rendimento! Ajustes pequenos podem te levar ao próximo nível.";
+        } else if (faturamentoHora > 0 && faturamentoHora <= 18) {
+            performanceBonus = "🔄 Dica: analise horários de pico e evite deslocamentos longos vazio. Potencial de crescimento!";
+        }
+        
+        let custoKmInsight = "";
+        if (custoKm > 1.2 && distancia > 0) {
+            custoKmInsight = "⚠️ Seu custo por km está elevado. Reveja combustível ou manutenção.";
+        } else if (custoKm > 0 && custoKm <= 0.9 && distancia > 0) {
+            custoKmInsight = "✅ Eficiência de custos excelente! Parabéns pela gestão de despesas.";
+        }
+        
+        let consumoInsight = "";
+        if (consumoKmPorLitro && parseFloat(consumoKmPorLitro) < 7.5 && litros > 5) {
+            consumoInsight = "⛽ Consumo de combustível alto: considere modo econômico e calibragem.";
+        } else if (consumoKmPorLitro && parseFloat(consumoKmPorLitro) >= 10) {
+            consumoInsight = "🌿 Consumo excelente! Veículo bem ajustado, economia na veia.";
+        }
+        
+        let lucroHoraMsg = "";
+        if (lucroHoraReal > 0) {
+            lucroHoraMsg = `💰 Lucro líquido por hora: R$ ${lucroHoraReal} — foco em manter essa média!`;
+        } else if (lucro < 0) {
+            lucroHoraMsg = "⚠️ Operação com prejuízo hoje. Reveja despesas ou faturamento mínimo por viagem.";
+        }
+        
+        // monta painel surpresa completo
+        let finalMessage = `<i class="fas fa-star-of-life"></i> ${msgPrincipal}<br>`;
+        if(performanceBonus) finalMessage += `✨ ${performanceBonus}<br>`;
+        if(custoKmInsight) finalMessage += `📌 ${custoKmInsight}<br>`;
+        if(consumoInsight) finalMessage += `🔋 ${consumoInsight}<br>`;
+        if(lucroHoraMsg) finalMessage += `🧠 ${lucroHoraMsg}<br>`;
+        
+        // métrica extra: margem + eficiência
+        let extraHtml = `<i class="fas fa-chart-pie"></i> Margem líquida: ${margemLucro}%  •  Consumo: ${eficiencia}`;
+        if (tempoHoras > 0 && faturamento > 0) {
+            extraHtml += `  •  Ticket médio/h: R$ ${faturamentoHora.toFixed(2)}`;
+        }
+        
+        document.getElementById('surpriseMessage').innerHTML = finalMessage;
+        document.getElementById('extraMetric').innerHTML = extraHtml;
+    }
+    
+    // botão Surpreenda-me -> força surpresa sem precisar calcular novamente? mas usa dados atuais
+    function surpriseOnly() {
+        // coleta dados atuais dos inputs para gerar insight
+        const uber = getVal('ganhoUber');
+        const noventa9 = getVal('ganho99');
+        const indriver = getVal('ganhoIndriver');
+        const particular = getVal('ganhoParticular');
+        const faturamento = uber + noventa9 + indriver + particular;
+        
+        const valorCombustivel = getVal('valorCombustivel');
+        const aluguel = getVal('gastoAluguel');
+        const gastosOperacionais = valorCombustivel + aluguel;
+        const alimentacao = getVal('gastoAlimentacao');
+        const mercado = getVal('gastoMercado');
+        const amor = getVal('gastoAmor');
+        const gastosPessoais = alimentacao + mercado + amor;
+        const gastosTotais = gastosOperacionais + gastosPessoais;
+        const lucro = faturamento - gastosTotais;
+        
+        const kmInicial = getVal('kmInicial');
+        const kmFinal = getVal('kmFinal');
+        const distancia = (kmFinal > kmInicial) ? (kmFinal - kmInicial) : 0;
+        const litros = getVal('litrosCombustivel');
+        const tempoHoras = getVal('tempoHoras');
+        const faturamentoHora = tempoHoras > 0 ? (faturamento / tempoHoras) : 0;
+        const custoKm = distancia > 0 ? (gastosOperacionais / distancia) : 0;
+        
+        // se não houver nenhum dado básico, mostrar mensagem onboarding
+        if(faturamento === 0 && gastosTotais === 0 && distancia === 0 && litros === 0){
+            document.getElementById('surpriseMessage').innerHTML = "✨ <i class='fas fa-brain'></i> Comece inserindo seus números de hoje e clique em 'Calcular resultados' para desbloquear insights personalizados e surpresas inteligentes!";
+            document.getElementById('extraMetric').innerHTML = "🚀 Modo limpo ativado — seus dados vão gerar análises futuristas.";
+            return;
+        }
+        
+        gerarSurpriseInteligente(faturamento, gastosTotais, distancia, litros, tempoHoras, lucro, faturamentoHora, custoKm);
+        // também exibe resultados se estiver oculto
+        if (document.getElementById('secaoResultados').style.display === 'none') {
+            // caso queira mostrar resultados também ao clicar no surpreenda, podemos chamar calcular mas sem duplicar? melhor sincronizar
+            calcularResultados(false);
+        } else {
+            // apenas atualiza os números dos resultados também (para consistência)
+            calcularResultados(false);
+        }
+    }
+    
+    // sincronizar evento de surprise
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+        surpriseOnly();
+    });
+    
+    // sobrescreve para manter toggle e garantir que ao calcular resultados, o surprise também atualize
+    window.calcularResultados = function() {
+        calcularResultados(true);
+    };
+    
+    // pequena animação inicial: opcional
+    setTimeout(() => {
+        const initMsg = document.getElementById('surpriseMessage');
+        if(initMsg) initMsg.innerHTML = "<i class='fas fa-sync-alt'></i> Sistema pronto. Insira os dados e veja indicadores de performance e dicas exclusivas!";
+    }, 300);
+</script>
+</body>
+</html>
